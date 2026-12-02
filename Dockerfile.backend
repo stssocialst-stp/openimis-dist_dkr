@@ -23,7 +23,7 @@ FROM ${BASE_IMAGE}
 # Keep these refs in sync with openimis-be_py/openimis.json.
 ARG PAYROLL_REF=stp-changes
 ARG INDIVIDUAL_REF=stp-changes
-ARG GRIEVANCE_REF=develop
+ARG GRIEVANCE_REF=stp-changes
 ARG CONTRIBUTION_PLAN_REF=release/24.04
 
 USER root
