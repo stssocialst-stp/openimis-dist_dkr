@@ -20,22 +20,12 @@ x-api: &default-api
   restart: always
 
 services:
-  kenon-web:
-    container_name: ${PROJECT_NAME:-openimis}-kenon-web
-    image: ghcr.io/stssocialst-stp/kenon-web:${KENON_WEB_TAG:-latest}
-    restart: always
-    networks:
-      - kenon-stp-net
-
   frontend:
     container_name: ${PROJECT_NAME:-openimis}-frontend
     image: ghcr.io/stssocialst-stp/kenon-frontend:${FE_TAG:-latest}
     restart: always
-    depends_on:
-      - kenon-web
     env_file: .env
     environment:
-      - PUBLIC_URL=front-old
       - REACT_APP_API_URL=api
       - NEW_OPENIMIS_HOST=${DOMAIN}
       - OPENIMIS_CONF_JSON=${OPENIMIS_FE_CONF_JSON}
