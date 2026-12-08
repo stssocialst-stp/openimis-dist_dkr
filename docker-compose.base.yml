@@ -20,15 +20,15 @@ x-api: &default-api
   restart: always
 
 services:
-  frontend:
-    container_name: ${PROJECT_NAME:-openimis}-frontend
-    image: ghcr.io/stssocialst-stp/kenon-frontend:${FE_TAG:-latest}
+  kenon-web:
+    container_name: ${PROJECT_NAME:-openimis}-kenon-web
+    image: ghcr.io/stssocialst-stp/kenon-web:${KENON_WEB_TAG:-latest}
     restart: always
     env_file: .env
     environment:
+      - PUBLIC_URL=front
       - REACT_APP_API_URL=api
       - NEW_OPENIMIS_HOST=${DOMAIN}
-      - OPENIMIS_CONF_JSON=${OPENIMIS_FE_CONF_JSON}
       - OPENSEARCH_BASIC_TOKEN=${OPENSEARCH_BASIC_TOKEN}
     networks:
       - kenon-stp-net
@@ -39,6 +39,20 @@ services:
       - ./data/certbot/conf:/etc/letsencrypt
       - ./data/certbot/www:/var/www/certbot
       - ./conf/nginx:/conf/
+
+  frontend:
+    container_name: ${PROJECT_NAME:-openimis}-frontend
+    image: ghcr.io/stssocialst-stp/kenon-frontend:${FE_TAG:-latest}
+    restart: always
+    env_file: .env
+    environment:
+      - PUBLIC_URL=front-old
+      - REACT_APP_API_URL=api
+      - NEW_OPENIMIS_HOST=${DOMAIN}
+      - OPENIMIS_CONF_JSON=${OPENIMIS_FE_CONF_JSON}
+      - OPENSEARCH_BASIC_TOKEN=${OPENSEARCH_BASIC_TOKEN}
+    networks:
+      - kenon-stp-net
 
   backend:
     <<: *default-api
