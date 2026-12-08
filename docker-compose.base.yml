@@ -21,7 +21,7 @@ x-api: &default-api
 
 services:
   kenon-web:
-    container_name: ${PROJECT_NAME:-openimis}-kenon-web
+    container_name: ${PROJECT_NAME:-openimis}-web
     image: ghcr.io/stssocialst-stp/kenon-web:${KENON_WEB_TAG:-latest}
     restart: always
     env_file: .env

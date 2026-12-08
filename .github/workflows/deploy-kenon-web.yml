@@ -106,5 +106,15 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE
           docker compose --env-file .env -f docker-compose.base.yml pull kenon-web
-          docker rm -f ${PROJECT_NAME}-frontend ${PROJECT_NAME}-kenon-web || true
+          docker rm -f ${PROJECT_NAME}-frontend ${PROJECT_NAME}-kenon-web ${PROJECT_NAME}-web || true
           docker compose --env-file .env -f docker-compose.base.yml up -d frontend kenon-web
+
+      - name: Setup SSL certificate
+        run: |
+          cd $GITHUB_WORKSPACE
+          if [ -f init-letsencrypt.sh ]; then
+            chmod +x init-letsencrypt.sh
+            ./init-letsencrypt.sh
+          else
+            echo "init-letsencrypt.sh not found, skipping SSL setup"
+          fi

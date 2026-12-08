@@ -35,7 +35,7 @@ if [ "$needs_cert" = "true" ]; then
 fi
 
 echo "Reloading nginx..."
-docker exec "${PROJECT_NAME}-frontend" nginx -s reload
+docker exec "${PROJECT_NAME}-web" nginx -s reload
 
 echo "Ensuring certbot renewal service is running..."
 docker compose -f "$WORKDIR/docker-compose.certbot.yml" up -d certbot
