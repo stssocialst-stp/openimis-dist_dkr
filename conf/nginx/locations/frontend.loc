@@ -1,10 +1,15 @@
+    location = / {
+        return 302 https://$host/front/;
+    }
 
-
-    location / {
-            return 302 https://$host/${PUBLIC_URL}/;
-        }
+    location /front {
+        proxy_pass http://kenon-web:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 
     location /${PUBLIC_URL} {
-        try_files $uri $uri/  /${PUBLIC_URL}/index.html;
-        #error_page 404 $scheme://$host/front/;
+        try_files $uri $uri/ /${PUBLIC_URL}/index.html;
     }
